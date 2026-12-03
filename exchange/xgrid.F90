@@ -3379,7 +3379,7 @@ subroutine get_side1_from_xgrid(d, grid_id, x, xmap, complete)
   integer(i8_kind), dimension(MAX_FIELDS),   save :: d_addrs = -9999_i8_kind
   integer(i8_kind), dimension(MAX_FIELDS),   save :: x_addrs = -9999_i8_kind
 
-  d = 0.0_r8_kind
+  d(:,:) = 0.0_r8_kind
   if (grid_id==xmap%grids(1)%id) then
      is_complete = .true.
      if(present(complete)) is_complete=complete
@@ -3528,7 +3528,7 @@ type (xmap_type),                                intent(in)  :: xmap
 
   call mpp_clock_begin(id_get_2_from_xgrid)
 
-  d = 0.0_r8_kind
+  d(:,:,:) = 0.0_r8_kind
   do l=grid%first_get,grid%last_get
     d(xmap%x2_get(l)%i,xmap%x2_get(l)%j,xmap%x2_get(l)%k) = &
             d(xmap%x2_get(l)%i,xmap%x2_get(l)%j,xmap%x2_get(l)%k) + xmap%x2_get(l)%area*x(xmap%x2_get(l)%pos)
@@ -3943,7 +3943,7 @@ subroutine get_1_from_xgrid(d_addrs, x_addrs, xmap, isize, jsize, xsize, lsize)
   !--- unpack the buffer
   do l = 1, lsize
      ptr_d = d_addrs(l)
-     d = 0.0_r8_kind
+     d(:,:) = 0.0_r8_kind
   enddo
   !--- To bitwise reproduce old results, first copy the data onto its own pe.
 
@@ -4072,7 +4072,7 @@ subroutine get_1_from_xgrid_repro(d_addrs, x_addrs, xmap, xsize, lsize)
 
   do l = 1, lsize
      ptr_d = d_addrs(l)
-     d = 0
+     d(:,:) = 0
   enddo
 
   call mpp_sync_self(check=EVENT_RECV)
@@ -4862,7 +4862,7 @@ subroutine get_side1_from_xgrid_ug(d, grid_id, x, xmap, complete)
   integer(i8_kind), dimension(MAX_FIELDS),   save :: d_addrs = -9999_i8_kind
   integer(i8_kind), dimension(MAX_FIELDS),   save :: x_addrs = -9999_i8_kind
 
-  d = 0.0_r8_kind
+  d(:) = 0.0_r8_kind
   if (grid_id==xmap%grids(1)%id) then
      is_complete = .true.
      if(present(complete)) is_complete=complete
@@ -5236,7 +5236,7 @@ subroutine get_1_from_xgrid_ug(d_addrs, x_addrs, xmap, isize, xsize, lsize)
   !--- unpack the buffer
   do l = 1, lsize
      ptr_d = d_addrs(l)
-     d = 0.0_r8_kind
+     d(:) = 0.0_r8_kind
   enddo
   !--- To bitwise reproduce old results, first copy the data onto its own pe.
 
@@ -5362,7 +5362,7 @@ subroutine get_1_from_xgrid_ug_repro(d_addrs, x_addrs, xmap, xsize, lsize)
 
   do l = 1, lsize
      ptr_d = d_addrs(l)
-     d = 0
+     d(:) = 0
   enddo
 
   call mpp_sync_self(check=EVENT_RECV)
@@ -5402,7 +5402,7 @@ type (xmap_type),                                         intent(in)  :: xmap
 
   call mpp_clock_begin(id_get_2_from_xgrid)
 
-  d = 0.0_r8_kind
+  d(:,:) = 0.0_r8_kind
   do l=grid%first_get,grid%last_get
     d(xmap%x2_get(l)%l,xmap%x2_get(l)%k) = &
             d(xmap%x2_get(l)%l,xmap%x2_get(l)%k) + xmap%x2_get(l)%area*x(xmap%x2_get(l)%pos)
